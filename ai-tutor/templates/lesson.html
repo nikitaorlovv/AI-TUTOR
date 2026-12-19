@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="lesson-container">
+    <h2>{{ lesson.title }}</h2>
+    
+    <div class="lesson-content">
+        {% for item in lesson.content %}
+            {% if item.type == 'text' %}
+                <div class="text-block">{{ item.data }}</div>
+            {% elif item.type == 'example' %}
+                <div class="example-block">
+                    <h4>Пример:</h4>
+                    <p>{{ item.data }}</p>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <div class="lesson-actions">
+        <button id="generate-task" class="btn">Сгенерировать задание</button>
+        <div id="task-result"></div>
+    </div>
+</div>
+{% endblock %}

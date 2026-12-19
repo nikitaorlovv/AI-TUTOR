@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="assessment-container">
+    <h2>Тестирование знаний</h2>
+    <form id="assessment-form">
+        {% for question in questions %}
+        <div class="question-block">
+            <p>{{ question.text }}</p>
+            <div class="options">
+                {% for option in question.options %}
+                <label>
+                    <input type="radio" name="q{{ loop.index }}" value="{{ loop.index0 }}">
+                    {{ option }}
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn primary">Отправить ответы</button>
+    </form>
+</div>
+{% endblock %}

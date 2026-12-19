@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="test-container">
+    <h2>Тест по предмету: {{ subject }}</h2>
+    
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        
+        {% for question in questions %}
+        <div class="question-block">
+            <p>{{ question.text }}</p>
+            <input type="hidden" name="correct_{{ loop.index }}" value="{{ question.correct_option }}">
+            <input type="hidden" name="topic_{{ question.topic }}_{{ loop.index }}">
+            
+            {% for option in question.options %}
+            <div class="option">
+                <input type="radio" 
+                       id="q_{{ loop.index }}_{{ loop.parent.loop.index }}" 
+                       name="q_{{ loop.parent.loop.index }}" 
+                       value="{{ loop.index0 }}" required>
+                <label for="q_{{ loop.index }}_{{ loop.parent.loop.index }}">{{ option }}</label>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        
+        <button type="submit" class="btn">Завершить тест</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h2>AI-Репетитор для школьников</h2>
+    <p>Персонализированное обучение по российской школьной программе</p>
+    <div class="actions">
+        <a href="{{ url_for('register') }}" class="btn primary">Начать обучение</a>
+        <a href="{{ url_for('login') }}" class="btn secondary">Войти</a>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <h3>Адаптивное обучение</h3>
+        <p>Система подстраивается под ваш уровень знаний</p>
+    </div>
+    <div class="feature-card">
+        <h3>Подготовка к ЕГЭ/ОГЭ</h3>
+        <p>Специальные тренировочные задания</p>
+    </div>
+</section>
+{% endblock %}

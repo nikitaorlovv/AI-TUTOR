@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<section class="user-info">
+    <h2>Добро пожаловать, {{ user.username }}!</h2>
+    <p>Класс: {{ user.grade }}</p>
+</section>
+
+<section class="progress-section">
+    <h3>Ваш прогресс</h3>
+    <div class="progress-grid">
+        {% for subject, stats in progress.items() %}
+        <div class="progress-card">
+            <h4>{{ subject }}</h4>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ stats.percentage }}%;"></div>
+            </div>
+            <p>{{ stats.percentage }}% освоено</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="recommendations">
+    <h3>Рекомендации для вас</h3>
+    <div class="recommendation-list">
+        {% for rec in recommendations %}
+        <div class="recommendation-card">
+            <h4>{{ rec.title }}</h4>
+            <p>{{ rec.description }}</p>
+            <a href="{{ url_for('generate_lesson', topic=rec.topic) }}" class="btn">Начать</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="quick-actions">
+    <a href="{{ url_for('start_assessment') }}" class="btn primary">Пройти тестирование</a>
+    <a href="#" class="btn secondary">Подготовка к ЕГЭ</a>
+    <a href="#" class="btn secondary">Подготовка к ОГЭ</a>
+</section>
+{% endblock %}
